@@ -3,254 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101522" />
-  <title>まいちゃんへ｜思い出ランキング</title>
+  <meta name="theme-color" content="#fffaf7" />
+  <title>これまでの思い出｜まいちゃんへ</title>
   <style>
-    :root {
-      --ink: #f6f4ef;
-      --muted: #b8bdc9;
-      --night: #101522;
-      --night-2: #171d2e;
-      --rose: #ff8f93;
-      --peach: #ffc29d;
-      --mint: #a8e2d1;
-      --line: rgba(255,255,255,.14);
-      --shadow: 0 24px 80px rgba(0,0,0,.28);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--night);
-      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .18;
-      background-image: radial-gradient(rgba(255,255,255,.22) .6px, transparent .6px);
-      background-size: 6px 6px;
-      mix-blend-mode: soft-light;
-      z-index: 20;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .hero {
-      min-height: 95svh;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(255,143,147,.24), transparent 30%),
-        radial-gradient(circle at 84% 8%, rgba(168,226,209,.18), transparent 28%),
-        linear-gradient(135deg, #111626, #20263b 62%, #2a2438);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 660px; height: 660px;
-      right: -220px; bottom: -280px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-      box-shadow: 0 0 0 90px rgba(255,255,255,.03), 0 0 0 180px rgba(255,255,255,.025);
-    }
-    .hero-inner { position: relative; z-index: 1; padding: 80px 0 90px; }
-    .eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: .74rem; color: var(--mint); }
-    .hero h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(4rem, 13vw, 9.2rem);
-      line-height: .93;
-      letter-spacing: -.075em;
-      margin: 26px 0 26px -8px;
-    }
-    .hero h1 span { color: var(--rose); font-style: italic; }
-    .lead { max-width: 550px; color: #d8d8de; font-size: clamp(1.05rem, 2vw, 1.3rem); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-    .chip { border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; font-size: .84rem; color: var(--muted); background: rgba(255,255,255,.05); }
-    .scroll-note { margin-top: 72px; display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: .78rem; letter-spacing: .1em; }
-    .scroll-note i { width: 32px; height: 1px; background: var(--rose); display: block; }
-    section { padding: 110px 0; }
-    .section-kicker { color: var(--rose); letter-spacing: .18em; font-size: .75rem; text-transform: uppercase; }
-    h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 6vw, 5.2rem); font-weight: 400; line-height: 1; letter-spacing: -.055em; margin: 14px 0 18px; }
-    .section-intro { color: var(--muted); max-width: 620px; margin: 0 0 42px; font-size: 1.06rem; }
-    .ranking-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 9px 14px; cursor: pointer; transition: .2s; }
-    .filter:hover, .filter.active { color: var(--night); background: var(--peach); border-color: var(--peach); }
-    .ranking-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-    .memory { position: relative; min-height: 430px; border-radius: 24px; overflow: hidden; background: var(--night-2); box-shadow: var(--shadow); cursor: pointer; border: 1px solid rgba(255,255,255,.1); transition: transform .35s, border-color .35s; }
-    .memory:hover { transform: translateY(-7px); border-color: rgba(255,255,255,.35); }
-    .memory:nth-child(1) { grid-column: span 7; min-height: 570px; }
-    .memory:nth-child(2), .memory:nth-child(3) { grid-column: span 5; }
-    .memory:nth-child(n+4) { grid-column: span 4; min-height: 380px; }
-    .memory.hidden { display: none; }
-    .memory-media { position: absolute; inset: 0; }
-    .memory-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,18,.05), rgba(8,10,18,.16) 40%, rgba(8,10,18,.94)); }
-    .memory img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.94) contrast(1.02); transition: transform .6s; }
-    .memory:hover img { transform: scale(1.04); }
-    .memory-content { position: absolute; inset: auto 0 0; padding: 28px; z-index: 1; }
-    .rank { color: var(--peach); font-family: Georgia, serif; font-size: 1.15rem; font-style: italic; }
-    .memory h3 { margin: 6px 0 8px; font-size: clamp(1.25rem, 2.6vw, 2rem); line-height: 1.3; letter-spacing: -.03em; }
-    .memory p { color: #d5d4da; margin: 0; font-size: .95rem; }
-    .date { display: inline-block; color: var(--mint); font-size: .78rem; letter-spacing: .08em; margin-top: 15px; }
-    .memory-mark { position: absolute; top: 20px; right: 20px; z-index: 2; color: rgba(255,255,255,.75); font-size: .72rem; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; padding: 6px 10px; background: rgba(0,0,0,.18); backdrop-filter: blur(8px); }
-    .timeline { background: #f2eee9; color: #252738; position: relative; }
-    .timeline .section-kicker { color: #bd686c; }
-    .timeline .section-intro { color: #6e6a70; }
-    .timeline-line { position: relative; margin: 58px 0 0; }
-    .timeline-line::before { content: ""; position: absolute; left: 96px; top: 8px; bottom: 8px; width: 1px; background: #d3c8c6; }
-    .event { display: grid; grid-template-columns: 190px 1fr; gap: 42px; position: relative; padding: 0 0 54px; }
-    .event-date { font-family: Georgia, serif; font-size: 1.1rem; text-align: right; color: #9d6d70; padding-right: 30px; }
-    .event-dot { position: absolute; left: 91px; top: 6px; width: 11px; height: 11px; background: #bd686c; border: 3px solid #f2eee9; border-radius: 50%; }
-    .event h3 { margin: 0 0 5px; font-size: 1.35rem; letter-spacing: -.03em; }
-    .event p { margin: 0; color: #777179; max-width: 630px; }
-    .letter { background: linear-gradient(145deg, #1b2031, #25243a); position: relative; overflow: hidden; }
-    .letter::before { content: "ありがとう"; position: absolute; right: -10px; top: 28px; color: rgba(255,255,255,.035); font-size: clamp(7rem, 18vw, 15rem); font-family: Georgia, serif; line-height: 1; pointer-events: none; }
-    .letter-card { width: min(720px, 100%); position: relative; z-index: 1; padding: 42px; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: rgba(255,255,255,.05); box-shadow: var(--shadow); }
-    .letter-card p { color: #e0dfe5; font-size: 1.05rem; margin: 0 0 18px; }
-    .signature { color: var(--peach); font-family: Georgia, serif; font-style: italic; font-size: 1.25rem; margin-top: 30px; }
-    .bonus { background: #141927; }
-    .bonus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .bonus-grid button { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 4; }
-    .bonus-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s, filter .3s; filter: saturate(.85); }
-    .bonus-grid button:hover img { transform: scale(1.04); filter: saturate(1.1); }
-    .closing { padding: 120px 0 150px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(255,143,147,.2), transparent 42%), var(--night); }
-    .closing h2 { max-width: 780px; margin: 0 auto 22px; }
-    .closing p { color: var(--muted); max-width: 520px; margin: 0 auto; }
-    .heart { color: var(--rose); font-size: 2rem; margin-bottom: 18px; }
-    footer { padding: 24px 0; color: #858b98; font-size: .74rem; border-top: 1px solid var(--line); }
-    .modal { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; padding: 24px; background: rgba(5,7,13,.83); backdrop-filter: blur(14px); }
-    .modal.open { display: grid; }
-    .modal-inner { width: min(920px, 100%); max-height: 90vh; overflow: auto; border-radius: 22px; background: #1a1f30; border: 1px solid var(--line); padding: 18px; box-shadow: var(--shadow); }
-    .modal-top { display:flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 6px 15px; }
-    .modal-top h3 { margin: 0; font-size: 1.25rem; }
-    .close { border: 1px solid var(--line); color: var(--ink); background: transparent; border-radius: 99px; width: 38px; height: 38px; cursor:pointer; }
-    .gallery { display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; background: #0f1320; }
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 28px, 620px); }
-      section { padding: 78px 0; }
-      .hero-inner { padding: 70px 0; }
-      .hero h1 { font-size: clamp(4rem, 20vw, 7rem); }
-      .ranking-head { display: block; }
-      .filters { margin-top: 24px; }
-      .memory, .memory:nth-child(1), .memory:nth-child(2), .memory:nth-child(3), .memory:nth-child(n+4) { grid-column: 1 / -1; min-height: 410px; }
-      .memory:nth-child(1) { min-height: 520px; }
-      .timeline-line::before { left: 78px; }
-      .event { grid-template-columns: 118px 1fr; gap: 24px; }
-      .event-date { padding-right: 24px; font-size: .9rem; }
-      .event-dot { left: 73px; }
-      .letter-card { padding: 28px 22px; }
-      .bonus-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery { grid-template-columns: 1fr; }
-    }
+    :root{--paper:#fffaf7;--cream:#fff3eb;--ink:#5d5361;--soft:#8f8490;--pink:#e89aa9;--pink-deep:#c9768c;--lilac:#d9c8de;--mint:#cfe5db;--yellow:#f8dfac;--line:#eadfe1;--shadow:0 20px 55px rgba(163,119,132,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;line-height:1.75;letter-spacing:.03em}button{font:inherit}a{color:inherit;text-decoration:none}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#d7bcc2 .55px,transparent .55px);background-size:7px 7px;z-index:20}.wrap{width:min(980px,calc(100% - 40px));margin:auto}
+    .top{position:relative;min-height:470px;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(135deg,#fffaf7 0%,#fdeff0 54%,#f4eef8 100%);border-bottom:1px solid var(--line)}.top:before,.top:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}.top:before{width:320px;height:320px;left:-110px;top:-100px;background:rgba(207,229,219,.75)}.top:after{width:370px;height:370px;right:-135px;bottom:-160px;background:rgba(232,154,169,.3)}
+    .top-inner{position:relative;z-index:1;padding:76px 0 64px}.mini{font-size:.76rem;color:var(--pink-deep);letter-spacing:.2em}.top h1{margin:20px 0 14px;font-size:clamp(3rem,9vw,6.4rem);line-height:1.08;letter-spacing:.02em;font-weight:800;color:#6d5a6b;text-shadow:3px 4px 0 rgba(232,154,169,.16)}.top h1 em{font-style:normal;color:var(--pink-deep)}.top-copy{margin:0 auto;color:var(--soft);max-width:520px;font-size:1rem}.tiny-heart{display:inline-block;color:var(--pink);font-size:1.25rem;margin:16px 6px 0;animation:float 3.8s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px) rotate(8deg)}}
+    main{padding:0 0 70px}.ranking{padding:86px 0 74px}.heading{text-align:center;margin-bottom:38px}.heading .label{font-size:.72rem;letter-spacing:.17em;color:var(--pink-deep)}.heading h2{font-size:clamp(2rem,5vw,3.7rem);line-height:1.25;margin:11px 0 10px;color:#6d5a6b;letter-spacing:.04em}.heading p{color:var(--soft);margin:0 auto;max-width:540px;font-size:.94rem}.rank-table{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.54)}.rank-row{width:100%;display:grid;grid-template-columns:74px 1fr 140px 80px;align-items:center;gap:18px;padding:23px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;text-align:left;cursor:pointer;transition:background .22s,padding .22s}.rank-row:last-child{border-bottom:0}.rank-row:hover,.rank-row:focus-visible{background:#fff0f1;padding-left:22px;outline:none}.rank-num{font-family:Georgia,serif;color:var(--pink-deep);font-size:1.35rem;text-align:center}.rank-main strong{display:block;font-size:1.05rem;letter-spacing:.04em;color:#665b68}.rank-main small{display:block;margin-top:3px;color:#a0939c;font-size:.78rem}.rank-date{font-size:.8rem;color:#a0939c;text-align:right}.open-pill{justify-self:end;border:1px solid #e7c3c9;border-radius:99px;padding:6px 11px;color:var(--pink-deep);font-size:.74rem;background:#fffaf7;white-space:nowrap}.rank-row:hover .open-pill{background:#fff;color:#b8697e}
+    .outside{padding:62px 0 86px;background:#f5f0f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.outside .heading{margin-bottom:28px}.outside .heading .label{color:#9179a0}.outside .heading h2{font-size:clamp(1.8rem,4vw,3rem)}.bonus-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bonus-item{min-height:132px;border:1px solid #e5d8e8;border-radius:20px;background:rgba(255,255,255,.66);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 30px rgba(133,105,145,.07);cursor:pointer;transition:transform .2s,background .2s}.bonus-item:hover{transform:translateY(-4px);background:#fff}.bonus-item b{font-size:.93rem;color:#6d5a78}.bonus-item span{font-size:.75rem;color:#a595ad}.bonus-item .spark{font-size:1.2rem;color:#c099ca}
+    .thanks{padding:92px 0 98px;text-align:center;background:var(--cream)}.thanks-card{max-width:700px;margin:auto;padding:32px 28px;border:1px solid #f0d9d3;border-radius:28px;background:rgba(255,255,255,.62);box-shadow:var(--shadow)}.thanks h2{margin:0 0 16px;font-size:clamp(2rem,5vw,3.5rem);color:#806571}.thanks p{margin:8px auto;color:#877b82;max-width:590px;font-size:.95rem}.signature{margin-top:22px;color:var(--pink-deep);font-size:.9rem}.footer{padding:20px 0;color:#b0a3a9;text-align:center;font-size:.72rem;background:var(--paper)}
+    .modal{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:18px;background:rgba(92,74,91,.22);backdrop-filter:blur(9px)}.modal.open{display:grid}.modal-box{position:relative;width:min(900px,100%);max-height:94vh;overflow:auto;border-radius:30px;background:#fffaf8;border:1px solid #ecdde0;box-shadow:0 25px 90px rgba(94,72,83,.22);padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:2px 4px 17px}.modal-head h3{margin:0;color:#6d5a6b;font-size:1.25rem;line-height:1.45}.modal-head p{margin:4px 0 0;color:#a28f97;font-size:.76rem}.close{width:38px;height:38px;border:1px solid #e9d4d8;color:#b66e7e;border-radius:50%;background:#fff;cursor:pointer;font-size:1.3rem;line-height:1}.collage{position:relative;min-height:470px;border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#f2e7ed,#fdf8ee 48%,#e5f1eb);padding:24px}.collage:before{content:"♡";position:absolute;right:34px;top:18px;font-size:4rem;color:rgba(232,154,169,.35);transform:rotate(12deg)}.collage:after{content:"memory";position:absolute;left:26px;bottom:17px;font-family:Georgia,serif;color:rgba(120,95,111,.35);font-size:.9rem;letter-spacing:.18em}.photo{position:absolute;background:#fff;padding:10px 10px 24px;border-radius:3px;box-shadow:0 13px 25px rgba(113,86,102,.18);width:43%;max-width:310px}.photo img{width:100%;height:220px;display:block;object-fit:cover;filter:saturate(.9);background:#f3e7ea}.photo:nth-child(1){left:8%;top:13%;transform:rotate(-5deg)}.photo:nth-child(2){right:8%;top:10%;transform:rotate(5deg)}.photo:nth-child(3){left:28%;bottom:8%;transform:rotate(-2deg);z-index:2}.photo:after{content:"";position:absolute;top:-12px;left:50%;width:58px;height:22px;background:rgba(248,223,172,.7);transform:translateX(-50%) rotate(-2deg)}.photo:nth-child(2):after{background:rgba(207,229,219,.85);transform:translateX(-50%) rotate(5deg)}.photo:nth-child(3):after{background:rgba(217,200,222,.82);transform:translateX(-50%) rotate(-5deg)}.photo-note{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;font-size:.75rem;color:#9f7d88;white-space:nowrap}.modal-note{padding:16px 6px 0;color:#83777d;font-size:.88rem;text-align:center}
+    @media(max-width:700px){.wrap{width:min(100% - 28px,560px)}.top{min-height:430px}.rank-row{grid-template-columns:48px 1fr;gap:6px 14px;padding:18px 8px}.rank-date{grid-column:2;text-align:left;font-size:.75rem}.open-pill{grid-column:2;justify-self:start;margin-top:2px}.bonus-list{grid-template-columns:1fr}.collage{min-height:500px}.photo{width:58%}.photo img{height:160px}.photo:nth-child(1){left:3%;top:13%}.photo:nth-child(2){right:3%;top:22%}.photo:nth-child(3){left:20%;bottom:6%}.modal-box{padding:14px}.thanks-card{padding:28px 18px}}
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner wrap">
-      <div class="eyebrow">A little archive of us · 2026</div>
-      <h1>まいちゃん、<br><span>ありがとう。</span></h1>
-      <p class="lead">写真を見返していたら、思い出は順位をつけられないくらい大切でした。だからこれは、あえて選んだ「好きな時間」のランキングです。</p>
-      <div class="hero-meta"><span class="chip">7 memories</span><span class="chip">5月 — 11月</span><span class="chip">for Mai</span></div>
-      <div class="scroll-note"><i></i> SCROLL TO REMEMBER</div>
-    </div>
-  </header>
-
+  <header class="top" id="top"><div class="top-inner wrap"><div class="mini">for mai · 2026</div><h1>これまでの<br><em>思い出</em></h1><p class="top-copy">ランキングを入口に、ふたりの時間をひとつずつ開いていく小さなアルバム。</p><span class="tiny-heart">♡</span></div></header>
   <main>
-    <section class="ranking" id="ranking">
-      <div class="wrap">
-        <div class="ranking-head">
-          <div><div class="section-kicker">The ranking</div><h2>思い出の<br>ベストセブン。</h2><p class="section-intro">フォルダに残っていた名前と日付から、一緒に過ごした時間をひとつずつ拾いました。カードを押すと、その日の写真をもっと近くで見られます。</p></div>
-          <div class="filters" aria-label="思い出の絞り込み">
-            <button class="filter active" data-filter="all">すべて</button>
-            <button class="filter" data-filter="outing">おでかけ</button>
-            <button class="filter" data-filter="special">記念日</button>
-          </div>
-        </div>
-        <div class="ranking-grid" id="rankingGrid"></div>
-      </div>
-    </section>
-
-    <section class="timeline" id="timeline">
-      <div class="wrap">
-        <div class="section-kicker">The dates we kept</div><h2>日付のぶんだけ、<br>ちゃんと一緒にいた。</h2>
-        <p class="section-intro">春の公園から、秋の温泉まで。季節が変わっても、思い出すといつも空気まで戻ってきます。</p>
-        <div class="timeline-line" id="timelineLine"></div>
-      </div>
-    </section>
-
-    <section class="letter">
-      <div class="wrap">
-        <div class="section-kicker">A letter for Mai</div><h2>ランキングに<br>できなかったこと。</h2>
-        <div class="letter-card">
-          <p>まいちゃんへ</p>
-          <p>一緒にいると、何気ない日までちゃんと特別になるのが不思議です。公園で話したことも、ピカ様を見て笑ったことも、誕生日をお祝いできたことも、全部が宝物になっています。</p>
-          <p>楽しい時間をたくさんくれて、やさしくしてくれて、いつも本当にありがとう。これから増える思い出は、きっとこのランキングの外側に、もっと大きく残っていくんだと思います。</p>
-          <p>これからも、ふたりで「今日もよかったね」と言える日を重ねていけますように。</p>
-          <div class="signature">いつもありがとう。これからもよろしくね。</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bonus">
-      <div class="wrap">
-        <div class="section-kicker">Bonus chapter</div><h2>番外編も、<br>ぜんぶ大切。</h2>
-        <p class="section-intro">ランキングの外には、まいちゃんの魅力が詰まった小さな作品たち。こちらもタップで大きく見られます。</p>
-        <div class="bonus-grid" id="bonusGrid"></div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="wrap"><div class="heart">♡</div><h2>次の1枚も、<br>また一緒に。</h2><p>このページを開いた今日も、いつか思い出になる。だから、これからもよろしくね。</p></div>
-    </section>
+    <section class="ranking" id="ranking"><div class="wrap"><div class="heading"><div class="label">MEMORY RANKING</div><h2>思い出ランキング</h2><p>気になる項目をタッチしてね。写真と、その日の気持ちがひらきます。</p></div><div class="rank-table" id="rankTable"></div></div></section>
+    <section class="outside" id="outside"><div class="wrap"><div class="heading"><div class="label">OUTSIDE THE RANKING</div><h2>ランキングの外にも、<br>大切な思い出。</h2><p>番外編は順位をつけずに、別の小さな入口にしました。</p></div><div class="bonus-list" id="bonusList"></div></div></section>
+    <section class="thanks"><div class="wrap"><div class="thanks-card"><h2>まいちゃんへ</h2><p>一緒にいると、何気ない日まで特別になるのが不思議です。笑ったこと、歩いたこと、好きなものを見つけたこと。たくさんの時間を、これからも大切に覚えていたいです。</p><p>いつもありがとう。これからも、ふたりの「よかったね」を増やしていけますように。</p><div class="signature">— 感謝をこめて</div></div></div></section>
   </main>
-  <footer><div class="wrap">Made with gratitude for Mai · memories, not numbers.</div></footer>
-
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="思い出の写真">
-    <div class="modal-inner"><div class="modal-top"><h3 id="modalTitle"></h3><button class="close" id="closeModal" aria-label="閉じる">×</button></div><div class="gallery" id="gallery"></div></div>
-  </div>
-
+  <footer class="footer">これまでの思い出 · made with gratitude</footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="思い出の写真"><div class="modal-box"><div class="modal-head"><div><h3 id="modalTitle"></h3><p id="modalDate"></p></div><button class="close" id="close" aria-label="閉じる">×</button></div><div class="collage" id="collage"></div><div class="modal-note" id="modalNote"></div></div></div>
   <script>
-    const fallback = 'assets/IMG_3020.webp';
-    const memories = [
-      { rank:'01', title:'ブリオベッカ浦安・学祭・温泉', date:'2026年11月21日', iso:'2026-11-21', type:'outing', note:'一日の中に、応援も、学生の空気も、ほっとする湯気も。ぜいたくな思い出。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579750077000327188/IMG_3025.png?ex=6b18f868&is=6b17a6e8&hm=0279fe875563f2844a522163b3c94919cdaafb4d7393bc1539b9a743ead2ff33&','https://cdn.discordapp.com/attachments/1116303527959085078/1579750077914681414/IMG_3026.png?ex=6b18f868&is=6b17a6e8&hm=eb202d8db103bf534554f4fed8359c8ceb270f7f1a5af9c7d698412cb2708eb4&'] },
-      { rank:'02', title:'プラネタリウムとピカ様', date:'2026年6月18日', iso:'2026-06-18', type:'outing', note:'星空の下でも、たぶんいちばん輝いていたのはまいちゃんの笑顔。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749676071260291/IMG_3008.png?ex=6b18f809&is=6b17a689&hm=72c3926b12fe713bddfcf50cae9dde2b272cdc73d43b7691a411fadca3655bdb&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749676073567866/IMG_3009.png?ex=6b18f809&is=6b17a689&hm=78eab1df2cee73ecf280e8ba36ba1a54b15497d75ce12dd4c7f2c2bcb924a724&'] },
-      { rank:'03', title:'まいちゃん誕生日', date:'2026年7月26日', iso:'2026-07-26', type:'special', note:'主役はもちろん、まいちゃん。生まれてきてくれて、出会ってくれてありがとう。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749756845039658/IMG_3010.png?ex=6b18f81c&is=6b17a69c&hm=fea0f2454c1a2bffae166060b83a600188b57fc78e444af4b00c713eca2ea018&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749757830570014/IMG_3011.png?ex=6b18f81c&is=6b17a69c&hm=34502f465d9e60fff3cbfb5e95a191753cffa1f3609b336ef7f2a2e74b35895b&'] },
-      { rank:'04', title:'笛公園', date:'2026年10月3日', iso:'2026-10-03', type:'outing', note:'名前からして忘れられない。ふたりの時間が、静かに残る公園。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749871358058518/IMG_3012.png?ex=6b18f837&is=6b17a6b7&hm=9b86f2f441ab855f976841c6d32adc4e8ec9611390a5e97abd14f19b772862cb&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749872754757702/IMG_3013.png?ex=6b18f837&is=6b17a6b7&hm=1bc9ead22ab9a247818f20240d9536aebbfb8c394bf7da9d193690f66ce353c9&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749873769652236/IMG_3014.png?ex=6b18f838&is=6b17a6b8&hm=bbb1d09b5ebcefd37679aae0d3f81b208113a8d796f1d8566f8e4ac5d4479252&'] },
-      { rank:'05', title:'武豊展とピクニック', date:'2026年5月5日', iso:'2026-05-05', type:'outing', note:'好きなものを見て、おいしいものを食べて、外で笑う。幸せの教科書みたいな日。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749620618367116/IMG_3005.png?ex=6b18f7fb&is=6b17a67b&hm=a0eaa6f850530afbd922f51f9e5446256997c17641411c8ecf4b5451c25472c0&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749619825381417/IMG_3006.png?ex=6b18f7fb&is=6b17a67b&hm=11ec2887ea101646050e2fb1d00ff4bd662121364f90eb37302818c56055c355&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749618932129822/IMG_3007.png?ex=6b18f7fb&is=6b17a67b&hm=a47b01702229f75e833fde05beebbef4757e096b3d74ce4e5a5681f539835c02&'] },
-      { rank:'06', title:'ちいかわ謎解き・カウントダウン記念日', date:'2026年10月22日', iso:'2026-10-22', type:'special', note:'謎を解くわくわくと、記念日を迎えるうれしさ。どちらもふたりで分け合った日。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749957236170823/IMG_3017.png?ex=6b18f84c&is=6b17a6cc&hm=3bf3401caae9ef889eafedfbf33f7b83495a3ba276cbb1387abaf238cdf292a4&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749958469550241/IMG_3018.png?ex=6b18f84c&is=6b17a6cc&hm=c58c5a160faeb06b9a2e43e7f879661a98778a017d0d15ed47c5d9cd115e2bee&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749959656542289/IMG_3019.png?ex=6b18f84c&is=6b17a6cc&hm=123cc5766a7739bda78cf8946457ade62c6216d117971317ec534c0a4e28181a&'] },
-      { rank:'07', title:'手刀公園', date:'2026年3月7日', iso:'2026-03-07', type:'outing', note:'はじまりの季節の、はじまりのような一日。小さな記憶ほど、あとから大きくなる。', photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749527257096345/IMG_3004.png?ex=6b18f7e5&is=6b17a665&hm=146735f40c8bda9302d786071181ac877dd45ab97dd326133189fe80d6f56b05&'] }
+    const fallback='assets/IMG_3020.webp';
+    const memories=[
+      {rank:'01',title:'ブリオベッカ浦安・学祭・温泉',date:'2026年11月21日',note:'応援も、学生の空気も、ほっとする湯気も。一日の中にぜいたくが詰まっていた日。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579750077000327188/IMG_3025.png?ex=6b18f868&is=6b17a6e8&hm=0279fe875563f2844a522163b3c94919cdaafb4d7393bc1539b9a743ead2ff33&','https://cdn.discordapp.com/attachments/1116303527959085078/1579750077914681414/IMG_3026.png?ex=6b18f868&is=6b17a6e8&hm=eb202d8db103bf534554f4fed8359c8ceb270f7f1a5af9c7d698412cb2708eb4&']},
+      {rank:'02',title:'プラネタリウムとピカ様',date:'2026年6月18日',note:'星空の下でも、いちばん輝いていたのはまいちゃんの笑顔。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749676071260291/IMG_3008.png?ex=6b18f809&is=6b17a689&hm=72c3926b12fe713bddfcf50cae9dde2b272cdc73d43b7691a411fadca3655bdb&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749677073567866/IMG_3009.png?ex=6b18f809&is=6b17a689&hm=78eab1df2cee73ecf280e8ba36ba1a54b15497d75ce12dd4c7f2c2bcb924a724&']},
+      {rank:'03',title:'まいちゃん誕生日',date:'2026年7月26日',note:'主役はもちろん、まいちゃん。生まれてきてくれて、出会ってくれてありがとう。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749756845039658/IMG_3010.png?ex=6b18f81c&is=6b17a69c&hm=fea0f2454c1a2bffae166060b83a600188b57fc78e444af4b00c713eca2ea018&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749757830570014/IMG_3011.png?ex=6b18f81c&is=6b17a69c&hm=34502f465d9e60fff3cbfb5e95a191753cffa1f3609b336ef7f2a2e74b35895b&']},
+      {rank:'04',title:'笛公園',date:'2026年10月3日',note:'名前からして忘れられない。静かな時間ほど、あとから大きく残る。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749871358058518/IMG_3012.png?ex=6b18f837&is=6b17a6b7&hm=9b86f2f441ab855f976841c6d32adc4e8ec9611390a5e97abd14f19b772862cb&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749872754757702/IMG_3013.png?ex=6b18f837&is=6b17a6b7&hm=1bc9ead22ab9a247818f20240d9536aebbfb8c394bf7da9d193690f66ce353c9&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749873769652236/IMG_3014.png?ex=6b18f838&is=6b17a6b8&hm=bbb1d09b5ebcefd37679aae0d3f81b208113a8d796f1d8566f8e4ac5d4479252&']},
+      {rank:'05',title:'武豊展とピクニック',date:'2026年5月5日',note:'好きなものを見て、おいしいものを食べて、外で笑う。幸せの教科書みたいな日。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749620618367116/IMG_3005.png?ex=6b18f7fb&is=6b17a67b&hm=a0eaa6f850530afbd922f51f9e5446256997c17641411c8ecf4b5451c25472c0&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749619825381417/IMG_3006.png?ex=6b18f7fb&is=6b17a67b&hm=11ec2887ea101646050e2fb1d00ff4bd66212136411c8ecf4b5451c25472c0&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749618932129822/IMG_3007.png?ex=6b18f7fb&is=6b17a67b&hm=a47b01702229f75e833fde05beebbef4757e096b3d74ce4e5a5681f539835c02&']},
+      {rank:'06',title:'ちいかわ謎解き・カウントダウン記念日',date:'2026年10月22日',note:'謎を解くわくわくと、記念日を迎えるうれしさ。ふたりで分け合った日。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749957236170823/IMG_3017.png?ex=6b18f84c&is=6b17a6cc&hm=3bf3401caae9ef889eafedfbf33f7b83495a3ba276cbb1387abaf238cdf292a4&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749958469550241/IMG_3018.png?ex=6b18f84c&is=6b17a6cc&hm=c58c5a160faeb06b9a2e43e7f879661a98778a017d0d15ed47c5d9cd115e2bee&','https://cdn.discordapp.com/attachments/1116303527959085078/1579749959656542289/IMG_3019.png?ex=6b18f84c&is=6b17a6cc&hm=123cc5766a7739bda78cf8946457ade62c6216d117971317ec534c0a4e28181a&']},
+      {rank:'07',title:'手刀公園',date:'2026年3月7日',note:'はじまりの季節の、はじまりのような一日。小さな記憶ほど大きくなる。',photos:['https://cdn.discordapp.com/attachments/1116303527959085078/1579749527257096345/IMG_3004.png?ex=6b18f7e5&is=6b17a665&hm=146735f40c8bda9302d786071181ac877dd45ab97dd326133189fe80d6f56b05&']}
     ];
-    const bonus = ['IMG_3020.webp','IMG_3021.webp','IMG_3022.webp','IMG_3023.webp','IMG_3024.webp'];
-    const grid = document.getElementById('rankingGrid');
-    const timeline = document.getElementById('timelineLine');
-    const gallery = document.getElementById('gallery');
-    const modal = document.getElementById('modal');
-    const modalTitle = document.getElementById('modalTitle');
-    const imageTag = (src, alt, cls='') => `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">`;
-    function render(list = memories) {
-      grid.innerHTML = list.map((m, i) => `<article class="memory" data-type="${m.type}" data-index="${memories.indexOf(m)}"><div class="memory-media">${imageTag(m.photos[0], m.title)}</div><div class="memory-mark">tap to open</div><div class="memory-content"><div class="rank">No. ${m.rank}</div><h3>${m.title}</h3><p>${m.note}</p><time class="date" datetime="${m.iso}">${m.date}</time></div></article>`).join('');
-      document.querySelectorAll('.memory').forEach(card => card.addEventListener('click', () => openMemory(Number(card.dataset.index))));
-    }
-    function renderTimeline() { timeline.innerHTML = [...memories].sort((a,b)=>a.iso.localeCompare(b.iso)).map(m => `<div class="event"><div class="event-dot"></div><div class="event-date">${m.date.replace('2026年','')}</div><div><h3>${m.title}</h3><p>${m.note}</p></div></div>`).join(''); }
-    function openMemory(i) { const m = memories[i]; modalTitle.textContent = `${m.title} · ${m.date}`; gallery.innerHTML = m.photos.map(src => imageTag(src, m.title)).join(''); modal.classList.add('open'); document.body.style.overflow='hidden'; }
-    function closeModal() { modal.classList.remove('open'); document.body.style.overflow=''; }
-    document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); const type = btn.dataset.filter; render(type==='all' ? memories : memories.filter(m=>m.type===type)); }));
-    document.getElementById('closeModal').addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-    document.getElementById('bonusGrid').innerHTML = bonus.map(src => `<button aria-label="番外編の写真を拡大" data-src="assets/${src}">${imageTag('assets/'+src, 'まいちゃん番外編')}</button>`).join('');
-    document.querySelectorAll('.bonus-grid button').forEach(b => b.addEventListener('click', () => { modalTitle.textContent='番外編 · まいちゃんの思い出'; gallery.innerHTML=imageTag(b.dataset.src,'番外編'); modal.classList.add('open'); document.body.style.overflow='hidden'; }));
-    render(); renderTimeline();
+    const bonus=[['IMG_3020.webp','お皿洗いが得意なまいちゃん','2026年10月27日'],['IMG_3021.webp','カフェ〜まいちゃん','2026年10月27日'],['IMG_3022.webp','街歩き謎解きゲーム','2026年10月26日'],['IMG_3023.webp','まいちゃんの匂い','2026年10月26日'],['IMG_3024.webp','真白八里興一を探せ','2026年10月25日']];
+    const img=(src,alt)=>`<img src="${src}" alt="${alt}" onerror="this.onerror=null;this.src='${fallback}'">`;
+    document.getElementById('rankTable').innerHTML=memories.map((m,i)=>`<button class="rank-row" data-index="${i}"><span class="rank-num">${m.rank}</span><span class="rank-main"><strong>${m.title}</strong><small>${m.note}</small></span><span class="rank-date">${m.date}</span><span class="open-pill">写真を見る</span></button>`).join('');
+    document.getElementById('bonusList').innerHTML=bonus.map((b,i)=>`<button class="bonus-item" data-bonus="${i}"><span class="spark">✦</span><b>${b[1]}</b><span>${b[2]} · 番外編</span></button>`).join('');
+    const modal=document.getElementById('modal'),collage=document.getElementById('collage'),title=document.getElementById('modalTitle'),date=document.getElementById('modalDate'),note=document.getElementById('modalNote');
+    function openMemory(m){title.textContent=m.title;date.textContent=m.date;note.textContent=m.note;collage.innerHTML=m.photos.map((p,i)=>`<figure class="photo">${img(p,m.title)}<figcaption class="photo-note">${i===0?'あの日の一枚':i===1?'ふたりの記憶':'たいせつな時間'}</figcaption></figure>`).join('');modal.classList.add('open');document.body.style.overflow='hidden'}
+    function openBonus(b){title.textContent=b[1];date.textContent=b[2]+' · 番外編';note.textContent='ランキングの外に置いておきたい、まいちゃんの小さな作品。';collage.innerHTML=`<figure class="photo" style="left:27%;top:8%;width:46%;transform:rotate(-2deg)">${img('assets/'+b[0],b[1])}<figcaption class="photo-note">番外編の一枚</figcaption></figure>`;modal.classList.add('open');document.body.style.overflow='hidden'}
+    function close(){modal.classList.remove('open');document.body.style.overflow=''}
+    document.querySelectorAll('.rank-row').forEach(b=>b.addEventListener('click',()=>openMemory(memories[Number(b.dataset.index)])));
+    document.querySelectorAll('.bonus-item').forEach(b=>b.addEventListener('click',()=>openBonus(bonus[Number(b.dataset.bonus)])));
+    document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   </script>
 </body>
 </html>
